@@ -2,7 +2,7 @@ using UnityEngine;
 using Mono.Data.Sqlite;
 using System.Data;
 using TMPro;
-using Unity.VisualScripting;
+using UnityEngine.SceneManagement;
 
 public class DataMana : MonoBehaviour
 {
@@ -12,6 +12,7 @@ public class DataMana : MonoBehaviour
     [SerializeField] TMPro.TMP_Text wrong2;
     private string user;
     private string pass;
+    private int prevScene;
 
     private void Start()
     {
@@ -19,7 +20,7 @@ public class DataMana : MonoBehaviour
         wrong2.gameObject.SetActive(false);
     }
 
-    private IDbConnection createBase()
+    private IDbConnection createBase() //1
     {
         string dbUri = "URI=file:" + Application.dataPath + "/MiBase.sqlite";
         IDbConnection dbConnection = new SqliteConnection(dbUri);
@@ -55,6 +56,8 @@ public class DataMana : MonoBehaviour
                 eonoe = true;
             }
         }
+
+
         read.Close();
         dbConnection.Close();
 
@@ -62,11 +65,43 @@ public class DataMana : MonoBehaviour
         {
             wrong.gameObject.SetActive(true);
             wrong2.gameObject.SetActive(true);
+        } else
+        {
+            SceneManager.LoadScene(3);
         }
 
     }
 
-    
+    public void revisRegi()
+    {
+        IDbConnection dbConnection = createBase();
+        IDbCommand dbCommandRevisar = dbConnection.CreateCommand();
+        dbCommandRevisar.CommandText = "SELECT (Username) FROM UserData";
+        IDataReader read = dbCommandRevisar.ExecuteReader();
+
+        bool eonoe = false;
+
+        while (read.Read())
+        {
+            if (read.GetString(0) == user)
+            {
+                eonoe = true;
+            }
+        }
+        read.Close();
+        dbConnection.Close();
+
+        if (eonoe == false)
+        {
+            wrong.gameObject.SetActive(true);
+            wrong2.gameObject.SetActive(true);
+        } else
+        {
+            getInfo();
+            SceneManager.LoadScene(2);
+        }
+
+    }
 
     private void createUser(string user, string pass)
     {
