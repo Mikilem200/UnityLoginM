@@ -2,14 +2,22 @@ using UnityEngine;
 using Mono.Data.Sqlite;
 using System.Data;
 using TMPro;
+using Unity.VisualScripting;
 
 public class DataMana : MonoBehaviour
 {
     [SerializeField] TMPro.TMP_InputField userName;
     [SerializeField] TMPro.TMP_InputField userPass;
+    [SerializeField] TMPro.TMP_Text wrong;
+    [SerializeField] TMPro.TMP_Text wrong2;
     private string user;
     private string pass;
 
+    private void Start()
+    {
+        wrong.gameObject.SetActive(false);
+        wrong2.gameObject.SetActive(false);
+    }
 
     private IDbConnection createBase()
     {
@@ -31,10 +39,34 @@ public class DataMana : MonoBehaviour
         createUser(user, pass);
     }
 
-    public void revisRegi()
+    public void revisLogi()
     {
+        IDbConnection dbConnection = createBase();
+        IDbCommand dbCommandRevisar = dbConnection.CreateCommand();
+        dbCommandRevisar.CommandText = "SELECT (Username, Password) FROM UserData";
+        IDataReader read = dbCommandRevisar.ExecuteReader();
+
+        bool eonoe = false;
+
+        while (read.Read())
+        {
+            if (read.GetString(0) == user && read.GetString(1) == pass)
+            {
+                eonoe = true;
+            }
+        }
+        read.Close();
+        dbConnection.Close();
+
+        if (eonoe == false)
+        {
+            wrong.gameObject.SetActive(true);
+            wrong2.gameObject.SetActive(true);
+        }
 
     }
+
+    
 
     private void createUser(string user, string pass)
     {
