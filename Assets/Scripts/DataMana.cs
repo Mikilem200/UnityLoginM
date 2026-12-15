@@ -27,24 +27,24 @@ public class DataMana : MonoBehaviour
         dbConnection.Open();
 
         IDbCommand dbCommandCreateTable = dbConnection.CreateCommand();
-        dbCommandCreateTable.CommandText = "CREATE TABLE IF NOT EXISTS UserData (UserID INTEGER AUTO_INCREMENT PRIMARY KEY Username VARCHAR UNIQUE NOT NULL Password VARCHAR NOT NULL (LENGTH(TRIM(Password)) >= 8))";
+        dbCommandCreateTable.CommandText = "CREATE TABLE IF NOT EXISTS UserData (UserID INTEGER PRIMARY KEY AUTOINCREMENT, Username VARCHAR UNIQUE NOT NULL, Password VARCHAR NOT NULL CHECK (LENGTH(TRIM(Password)) >= 8))";
         dbCommandCreateTable.ExecuteReader();
 
         return dbConnection;
     }
 
-    public void getInfo()
+    private void getInfo()
     {
         user = userName.text;
         pass = userPass.text;
-        createUser(user, pass);
     }
 
     public void revisLogi()
     {
+        getInfo();
         IDbConnection dbConnection = createBase();
         IDbCommand dbCommandRevisar = dbConnection.CreateCommand();
-        dbCommandRevisar.CommandText = "SELECT (Username, Password) FROM UserData";
+        dbCommandRevisar.CommandText = "SELECT Username, Password FROM UserData";
         IDataReader read = dbCommandRevisar.ExecuteReader();
 
         bool eonoe = false;
@@ -74,9 +74,10 @@ public class DataMana : MonoBehaviour
 
     public void revisRegi()
     {
+        getInfo() ;
         IDbConnection dbConnection = createBase();
         IDbCommand dbCommandRevisar = dbConnection.CreateCommand();
-        dbCommandRevisar.CommandText = "SELECT (Username) FROM UserData";
+        dbCommandRevisar.CommandText = "SELECT Username FROM UserData";
         IDataReader read = dbCommandRevisar.ExecuteReader();
 
         bool eonoe = false;
@@ -91,13 +92,15 @@ public class DataMana : MonoBehaviour
         read.Close();
         dbConnection.Close();
 
-        if (eonoe == false)
+        if (eonoe == true)
         {
             wrong.gameObject.SetActive(true);
             wrong2.gameObject.SetActive(true);
-        } else
+        }
+        else
         {
             getInfo();
+            createUser(user, pass);
             SceneManager.LoadScene(2);
         }
 
@@ -107,7 +110,7 @@ public class DataMana : MonoBehaviour
     {
         IDbConnection dbConnection = createBase();
         IDbCommand dbCommandInsertValue = dbConnection.CreateCommand();
-        dbCommandInsertValue.CommandText = "INSERT INTO UserData (Username, Password) VALUES (" + user + ", " + pass + ")";
+        dbCommandInsertValue.CommandText = "INSERT INTO UserData (Username, Password) VALUES ('" + user + "', '" + pass + "')";
         dbCommandInsertValue.ExecuteNonQuery();
 
         dbConnection.Close();

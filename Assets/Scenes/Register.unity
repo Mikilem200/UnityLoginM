@@ -1119,7 +1119,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 609915940}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 736468643}
+        m_TargetAssemblyTypeName: DataMana, Assembly-CSharp
+        m_MethodName: revisRegi
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &609915940
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1504,8 +1516,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DataMana
   userName: {fileID: 277478089}
   userPass: {fileID: 621053363}
-  wrong: {fileID: 0}
-  wrong2: {fileID: 0}
+  wrong: {fileID: 1807759041}
+  wrong2: {fileID: 1293665081}
 --- !u!4 &736468644
 Transform:
   m_ObjectHideFlags: 0
@@ -3054,7 +3066,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Wrong user or password, buddy.
+  m_text: That's already taken, dawg
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
